@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aap Agle Janam Me Kya Banoge?</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #ffecd2, #fcb69f);
+      text-align: center;
+      padding: 20px;
+    }
+    .container {
+      background: #fff;
+      border-radius: 15px;
+      padding: 20px;
+      max-width: 400px;
+      margin: auto;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    input {
+      padding: 10px;
+      width: 80%;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    button {
+      padding: 10px 20px;
+      background: #ff5722;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #e64a19;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+    }
+    .share-buttons {
+      margin-top: 20px;
+    }
+    .share-buttons button {
+      margin: 5px;
+      background: #4caf50;
+    }
+    .ad-box {
+      margin: 20px 0;
+      padding: 10px;
+      border: 2px dashed #ccc;
+      border-radius: 10px;
+      background: #fafafa;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🔥 Aap Agle Janam Me Kya Banoge? 🔥</h2>
+    <p>Apna naam daaliye aur janiye agle janam me aap kya banenge!</p>
+
+    <!-- Input Box -->
+    <input type="text" id="username" placeholder="Apna Naam Likhiye">
+    <br>
+    <button onclick="generateResult()">Pata Karo</button>
+
+    <!-- Ad Placeholder -->
+    <div class="ad-box">
+      <!-- Yahan apna Adsterra ad code paste karein -->
+      <p>[Ad yahan dikhayega]</p>
+    </div>
+
+    <!-- Result -->
+    <div id="result"></div>
+
+    <!-- Share Buttons -->
+    <div class="share-buttons" style="display:none;" id="shareButtons">
+      <button onclick="shareWhatsApp()">WhatsApp par Share 🚀</button>
+      <button onclick="shareFacebook()">Facebook par Share 🌐</button>
+    </div>
+  </div>
+
+  <script>
+    // Possible funny results
+    const careers = [
+      "Bollywood Actor 🎬",
+      "Cricketer 🏏",
+      "Scientist 🔬",
+      "YouTube Star 🎥",
+      "Business Tycoon 💼",
+      "Singer 🎤",
+      "IAS Officer 🏛",
+      "King 👑",
+      "Chef 👨‍🍳",
+      "Space Traveler 🚀",
+      "Comedian 😂",
+      "Teacher 📚"
+    ];
+
+    function generateResult() {
+      const name = document.getElementById('username').value;
+      if (name.trim() === "") {
+        alert("Apna naam likhiye!");
+        return;
+      }
+      const randomIndex = Math.floor(Math.random() * careers.length);
+      const resultText = `${name}, tum agle janam me ek ${careers[randomIndex]} banoge! 🎉`;
+
+      document.getElementById('result').innerText = resultText;
+      document.getElementById('shareButtons').style.display = "block";
+    }
+
+    function shareWhatsApp() {
+      const text = document.getElementById('result').innerText;
+      const shareText = encodeURIComponent(text + " \nCheck karo: " + window.location.href);
+      window.open("https://wa.me/?text=" + shareText, "_blank");
+    }
+
+    function shareFacebook() {
+      const url = encodeURIComponent(window.location.href);
+      window.open("https://www.facebook.com/sharer/sharer.php?u=" + url, "_blank");
+    }
+  </script>
+</body>
+</html>
